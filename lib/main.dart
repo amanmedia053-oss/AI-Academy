@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 const bg = Color(0xFF090B16), panel = Color(0xFF15192B), violet = Color(0xFF8B6CFF), cyan = Color(0xFF54D6E8);
 
@@ -13,7 +12,7 @@ class AcademyApp extends StatelessWidget {
     theme: ThemeData(
       brightness: Brightness.dark, scaffoldBackgroundColor: bg,
       colorScheme: ColorScheme.fromSeed(seedColor: violet, brightness: Brightness.dark),
-      textTheme: GoogleFonts.cairoTextTheme(ThemeData.dark().textTheme), useMaterial3: true,
+      useMaterial3: true,
     ),
     home: const MainShell(),
   );
