@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: android-apk-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -27,20 +31,47 @@ jobs:
           channel: stable
           cache: true
 
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Generate Android platform files when missing
         run: |
           if [ ! -d android ]; then
             flutter create --platforms=android --org com.amanmedia.aiacademy .
           fi
 
-      - name: Install packages
-        run: flutter pub get
+      - name: Install packages (retry transient repository errors)
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if flutter pub get; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "flutter pub get failed after 5 attempts"
+              exit 1
+            fi
+            delay=$((attempt * 20))
+            echo "Dependency download failed; retrying in ${delay}s..."
+            sleep "$delay"
+          done
 
       - name: Analyze
         run: flutter analyze
 
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build release APK (retry transient Maven/Gradle errors)
+        run: |
+          for attempt in 1 2 3 4 5; do
+            if flutter build apk --release; then
+              exit 0
+            fi
+            if [ "$attempt" -eq 5 ]; then
+              echo "APK build failed after 5 attempts"
+              exit 1
+            fi
+            delay=$((attempt * 30))
+            echo "Gradle dependency download/build failed; retrying in ${delay}s..."
+            sleep "$delay"
+          done
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
