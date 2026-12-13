@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 const bg = Color(0xFF090B16), panel = Color(0xFF15192B), violet = Color(0xFF8B6CFF), cyan = Color(0xFF54D6E8);
