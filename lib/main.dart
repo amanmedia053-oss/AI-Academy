@@ -188,7 +188,7 @@ class CoursesPage extends StatelessWidget {
     const SizedBox(height: 16),
     ...courses.map((c) => Padding(padding: const EdgeInsets.only(bottom: 10), child: InkWell(onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CourseDetailPage())), child: Container(padding: const EdgeInsets.all(14), decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(18), border: Border.all(color: Colors.white.withValues(alpha: .06))), child: Row(children: [
       const CircleAvatar(backgroundColor: Color(0x338B6CFF), child: Icon(Icons.school_outlined, color: violet)),
-      const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(c[0], style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), Text(c[1], style: const TextStyle(fontSize: 10, color: Colors.white54)), Text(c[2], style: const TextStyle(fontSize: 9, color: aqua))])),
+      const SizedBox(width: 12), Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text(c[0], style: const TextStyle(fontSize: 12, fontWeight: FontWeight.w800)), Text(c[1], style: const TextStyle(fontSize: 10, color: Colors.white54)), Text(c[2], style: const TextStyle(fontSize: 9, color: cyan))])),
       const Icon(Icons.chevron_left_rounded, color: Colors.white38),
     ]))))),
   ]);
@@ -250,7 +250,7 @@ class PageHeader extends StatelessWidget {
   const PageHeader(this.tag, this.title, this.subtitle, {super.key});
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Text(tag, style: const TextStyle(color: aqua, letterSpacing: 2, fontSize: 9, fontWeight: FontWeight.w900)),
+    Text(tag, style: const TextStyle(color: cyan, letterSpacing: 2, fontSize: 9, fontWeight: FontWeight.w900)),
     const SizedBox(height: 5), Text(title, style: const TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
     const SizedBox(height: 3), Text(subtitle, style: const TextStyle(color: Colors.white54, fontSize: 11)),
   ]);
@@ -271,7 +271,7 @@ class StatCard extends StatelessWidget {
   const StatCard(this.value, this.label, {super.key});
   @override
   Widget build(BuildContext context) => Container(padding: const EdgeInsets.symmetric(vertical: 15, horizontal: 4), decoration: BoxDecoration(color: panel, borderRadius: BorderRadius.circular(15)), child: Column(children: [
-    Text(value, style: const TextStyle(fontSize: 20, color: aqua, fontWeight: FontWeight.w900)),
+    Text(value, style: const TextStyle(fontSize: 20, color: cyan, fontWeight: FontWeight.w900)),
     const SizedBox(height: 4), Text(label, textAlign: TextAlign.center, style: const TextStyle(fontSize: 9, color: Colors.white60)),
   ]));
 }
